@@ -44,6 +44,11 @@ COHORT_LAST = "2016-04-01"
 PANEL_LAST = "2016-05-01"  # последний снимок, отток по нему не определён
 
 
+def read_sql(filename: str) -> str:
+    """Читает запрос из папки sql проекта."""
+    return (Path(__file__).resolve().parents[1] / "sql" / filename).read_text(encoding="utf-8")
+
+
 def flag_expr(col: str) -> str:
     """SQL-выражение, приводящее продуктовый флаг к 0/1.
 
